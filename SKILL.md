@@ -41,6 +41,7 @@ Plan: <3–6 bullets in order>
 Ends with: report + push branch + <shutdown in 60s | PC stays on>
 Dead-man: shuts down if no progress for <N>h
 Back early? run: python ~/.claude/skills/away/scripts/away.py cancel   (or: shutdown /a)
+Phone alerts: connect Remote Control (/remote-control) before leaving to get them
 ```
 
 ## 3. Preflight
@@ -69,6 +70,7 @@ Details for each phase are in `references/phases.md`. Read it at the start of a 
 - **Scope:** only what the notes and the PRD ask for. No drive-by rewrites, renames, or restyling.
 - **Collaborator work:** if a pull brought in someone else's changes, build on them. Don't revert them.
 - **Stuck everywhere:** if every remaining item is blocked, go to the wrap-up early. An honest short report beats busywork.
+- **Phone alerts (PushNotification, to the user only):** send one when a decision blocks a whole phase, and one at the end (step 6.5). One line, under 200 characters, lead with what they'd act on. No progress pings. It reaches the phone only if Remote Control is connected; a "not sent" result is fine, keep going. This is the one exception to "never message anyone".
 
 The skill's Stop hook keeps the session going while the run is active. If it says "continue", re-read `.away/run-log.md` and pick up the next item. If it says "wrap-up now", do the wrap-up.
 
@@ -78,5 +80,5 @@ The skill's Stop hook keeps the session going while the run is active. If it say
 2. Finish **AWAY_REPORT.md** (template: `templates/AWAY_REPORT.md`) and **DECISIONS_NEEDED.md** (template: `templates/DECISIONS_NEEDED.md`) at the project root. Plain words, headings, TL;DR at the end.
 3. Update the project's **memory file**: branch, state, next step, new gotchas. Update its line in MEMORY.md.
 4. Commit and push the away branch.
-5. Final chat message: the TL;DR, the top decisions needed (one line each), the branch name, and whether the PC is shutting down.
+5. Final chat message: the TL;DR, the top decisions needed (one line each), the branch name, and whether the PC is shutting down. Then send it as a PushNotification in one line: `/away <project> done: <result>; <N> decisions; branch <name>; <shutting down | PC on>`.
 6. Run `away.py finish`, adding `--no-shutdown` if the notes said so. This is the last action: it schedules shutdown in 60s.
